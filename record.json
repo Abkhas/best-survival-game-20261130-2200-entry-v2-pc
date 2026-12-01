@@ -1,0 +1,103 @@
+{
+  "game": "BELLKEEPER",
+  "seed": 19840217,
+  "renderer": "three.js (vendored minified ESM)",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "encoding": {
+    "format": "jpeg",
+    "quality": 82,
+    "maxBytes": 262144
+  },
+  "steps": [
+    "1. Build game/game.js from game/src/boot.ts with esbuild (deterministic seed 19840217).",
+    "2. Launch headless Chrome with a 1280x800 viewport at device scale 1.",
+    "3. Load game/index.html?shot=<name> for cover, day, proof and dawn.",
+    "4. Wait for window.__BELLKEEPER.ready, then let the fixed-step world settle to 4.0s.",
+    "5. Screenshot each page as JPEG quality 82 and write it into screenshots/.",
+    "6. Read the HUD back out of the DOM and assert the save state, prompt, plan and totals.",
+    "7. Write screenshots/previews/<shot>-256.png so each still can be judged at 256px wide."
+  ],
+  "events": [
+    {
+      "shot": "cover",
+      "event": "Bell rung; sound ring at 62% sweep; Pale King lunging at 11m; wisp revealed."
+    },
+    {
+      "shot": "day",
+      "event": "Ash swinging the axe at the woodpile; ravens lifting off with two berries."
+    },
+    {
+      "shot": "proof",
+      "event": "Ledger laid over the hill; six recipe categories and the boss plan listed."
+    },
+    {
+      "shot": "dawn",
+      "event": "Dawn breaks; Pale King retreating into the treeline; beam cracked."
+    }
+  ],
+  "totals": {
+    "wood": 47,
+    "stone": 29,
+    "berries": 22,
+    "oil": 18,
+    "crafted": 12,
+    "craftedOf": 48,
+    "wolvesRepelled": 4,
+    "wispsRevealed": 6,
+    "nightsSurvived": 3,
+    "bellsRung": 9,
+    "ravensScared": 2
+  },
+  "save": {
+    "night": 4,
+    "nightsTotal": 12,
+    "health": 82,
+    "hunger": 64,
+    "warmth": 71,
+    "oil": 6,
+    "wood": 18,
+    "stone": 11,
+    "berries": 9,
+    "lanternLit": true,
+    "bellRings": 3,
+    "shelterBuilt": true,
+    "dawnIn": "1:58"
+  },
+  "shots": [
+    {
+      "shot": "cover",
+      "file": "screenshots/cover.jpg",
+      "width": 1280,
+      "height": 800,
+      "bytes": 121375,
+      "preview": "screenshots/previews/cover-256.png"
+    },
+    {
+      "shot": "day",
+      "file": "screenshots/day.jpg",
+      "width": 1280,
+      "height": 800,
+      "bytes": 130023,
+      "preview": "screenshots/previews/day-256.png"
+    },
+    {
+      "shot": "proof",
+      "file": "screenshots/proof.jpg",
+      "width": 1280,
+      "height": 800,
+      "bytes": 136799,
+      "preview": "screenshots/previews/proof-256.png"
+    },
+    {
+      "shot": "dawn",
+      "file": "screenshots/dawn.jpg",
+      "width": 1280,
+      "height": 800,
+      "bytes": 122129,
+      "preview": "screenshots/previews/dawn-256.png"
+    }
+  ]
+}

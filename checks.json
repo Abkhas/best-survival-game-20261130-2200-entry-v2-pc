@@ -1,0 +1,55 @@
+{
+  "passed": 8,
+  "total": 8,
+  "ok": true,
+  "checks": [
+    {
+      "id": "four-shots-rendered",
+      "name": "Four screenshots exist (cover, day, proof, dawn)",
+      "ok": true,
+      "detail": "cover=121375B, day=130023B, proof=136799B, dawn=122129B"
+    },
+    {
+      "id": "resolution-1280x800",
+      "name": "Each screenshot is exactly 1280 by 800",
+      "ok": true,
+      "detail": "cover=1280x800, day=1280x800, proof=1280x800, dawn=1280x800"
+    },
+    {
+      "id": "size-under-262144",
+      "name": "Each screenshot is under 262144 bytes",
+      "ok": true,
+      "detail": "cover=121375, day=130023, proof=136799, dawn=122129"
+    },
+    {
+      "id": "seed-deterministic",
+      "name": "Every shot reports the same seeded build",
+      "ok": true,
+      "detail": "seed=19840217"
+    },
+    {
+      "id": "save-state-identical",
+      "name": "All four shots show one and the same save state",
+      "ok": true,
+      "detail": "NIGHT 4 OF 12 | HEALTH 82 | HUNGER 64 | WARMTH 71 | OIL 6 | WOOD 18 | STONE 11 | BERRIES 9 | LANTERN LIT | BELL 3 RINGS | SHELTER BUILT"
+    },
+    {
+      "id": "oil-choice-verbatim",
+      "name": "The live OIL choice prompt appears verbatim on the cover",
+      "ok": true,
+      "detail": "OIL 6: [L] LIGHT THE LANTERN (−2 OIL, light +3m, wolves back) vs [B] RING THE BELL (−2 OIL, reveal + stun 5s, pack −5m)"
+    },
+    {
+      "id": "pale-king-plan-verbatim",
+      "name": "The Pale King's numbered three-step plan appears verbatim on the cover",
+      "ok": true,
+      "detail": "THE PALE KING: WHAT IT DOES NEXT — 1. CIRCLE 11m (listen for the bell) → 2. TEST THE SILENCE (creep +2m when quiet) → 3. LUNGE WHEN THE BELL RINGS (strike as the sound fades)"
+    },
+    {
+      "id": "proof-banner-totals",
+      "name": "The proof banner carries the real sim totals",
+      "ok": true,
+      "detail": "NIGHTS 3 · WOOD 47 · STONE 29 · BERRIES 22 · OIL 18 · CRAFTED 12 OF 48 · WOLVES REPELLED 4 · WISPS REVEALED 6 · BELLS RUNG 9"
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+/* ui.css — the BELLKEEPER HUD.
+   One hand-drawn serif (IM Fell English), a gold accent the colour of the fire,
+   dark framed panels on the edges only. The centre belongs to the world. */
+@font-face {
+  font-family: "IMFell";
+  src: url("fonts/IMFellEnglish-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "IMFell";
+  src: url("fonts/IMFellEnglish-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+}
+
+:root {
+  --gold: #e0a83c;
+  --gold-pale: #f5d78a;
+  --gold-deep: #8a5a1e;
+  --parchment: #e8d9b8;
+  --ink: #241a10;
+  --fire: #ff8c42;
+  --plaque-shadow: 0 3px 14px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  background: #05070a;
+  font-family: "IMFell", Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage { position: absolute; inset: 0; }
+#stage canvas { display: block; }
+
+#ui { position: absolute; inset: 0; pointer-events: none; }
+
+/* --- gold plaque with parchment face --- */
+.plaque {
+  position: absolute;
+  box-sizing: border-box;
+  background-color: var(--parchment);
+  background-image: var(--parchment-img, none);
+  background-size: cover;
+  border: 3px solid var(--gold-deep);
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: var(--plaque-shadow);
+  padding: 10px 14px;
+  border-radius: 3px;
+}
+.plaque::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--gold-pale);
+  border-radius: 4px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.cluster { position: absolute; }
+
+.cluster-tl { top: 16px; left: 16px; }
+.cluster-tr { top: 16px; right: 16px; text-align: right; }
+.cluster-bl { bottom: 16px; left: 16px; }
+.cluster-br { bottom: 16px; right: 16px; text-align: right; }
+
+/* --- the night banner and clock --- */
+.night-banner {
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--gold-deep);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+.dawn-clock {
+  font-size: 17px;
+  color: var(--ink);
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.gold-rule {
+  height: 2px;
+  margin: 7px 0;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-pale), var(--gold), var(--gold-deep));
+}
+
+/* --- stat bars --- */
+.bars { width: 240px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.bar-label {
+  width: 74px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-align: left;
+  flex: none;
+}
+.bar-track {
+  flex: 1;
+  height: 13px;
+  background: rgba(40, 26, 14, 0.55);
+  border: 1px solid var(--gold-deep);
+  border-radius: 1px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(180deg, var(--gold-pale), var(--gold) 55%, var(--gold-deep));
+}
+.bar-fill.oil {
+  background: linear-gradient(180deg, #ffe9a8, #d9a62c 55%, #7a5c14);
+}
+.bar-value {
+  width: 30px;
+  font-size: 14px;
+  text-align: right;
+  color: var(--ink);
+  flex: none;
+}
+
+/* --- the boss plan --- */
+.plan-title {
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  color: var(--gold-deep);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.plan-step {
+  font-size: 14px;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  margin-top: 3px;
+}
+.plan-full {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+  letter-spacing: 0.005em;
+  text-align: left;
+}
+
+/* --- inventory --- */
+.inv-title {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--gold-deep);
+  white-space: nowrap;
+}
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  column-gap: 14px;
+  row-gap: 2px;
+  margin-top: 4px;
+}
+.inv-chip {
+  font-size: 12.5px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.inv-chip b { color: var(--gold-deep); }
+
+/* --- status cluster --- */
+.status-line {
+  font-size: 15px;
+  color: var(--ink);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  margin-top: 3px;
+}
+.status-line .lit { color: #7a4a12; }
+.status-line .warn { color: #8d2b2b; }
+
+/* --- the live choice prompt (the heart of the game) --- */
+.choice {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: 690px;
+  background-color: rgba(24, 17, 10, 0.94);
+  background-image: var(--wood-img, none);
+  background-size: cover;
+  border: 3px solid var(--gold-deep);
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.7), inset 0 0 24px rgba(0, 0, 0, 0.6);
+  padding: 8px 14px 9px;
+  border-radius: 3px;
+  text-align: center;
+  white-space: nowrap;
+}
+.choice-head {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--gold-pale);
+  margin-bottom: 4px;
+}
+.choice-body {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #f3e9d2;
+  letter-spacing: 0.01em;
+}
+.choice-body .line { display: block; }
+.key {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  margin: 0 2px;
+  text-align: center;
+  color: #1c1207;
+  background: linear-gradient(180deg, var(--gold-pale), var(--gold) 55%, var(--gold-deep));
+  border: 1px solid #241a10;
+  border-radius: 3px;
+  font-weight: 700;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.choice .vs { color: var(--fire); font-weight: 700; margin: 0 7px; }
+.choice .muted { color: #cbb489; }
+
+/* --- world-attached labels (numbers + the one LUNGE!) --- */
+.label-layer { position: absolute; inset: 0; pointer-events: none; }
+.world-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transform-origin: center;
+  will-change: transform;
+}
+.world-label--distance {
+  color: #f3e9d2;
+  background: rgba(12, 8, 4, 0.72);
+  border: 1px solid var(--gold-deep);
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+.world-label--danger {
+  color: #ffd9c4;
+  font-size: 26px;
+  font-weight: 700;
+  text-shadow: 0 0 8px #ff5a1e, 0 2px 3px #000;
+  letter-spacing: 0.12em;
+}
+.world-label--loot {
+  color: #2c1c08;
+  background: #e9d2a0;
+  border: 1px solid #8a5a1e;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+/* --- proof ledger (shot 3) --- */
+.ledger {
+  position: absolute;
+  left: 50%;
+  top: 196px;
+  transform: translateX(-50%);
+  width: 968px;
+  box-sizing: border-box;
+  background-color: var(--parchment);
+  background-image: var(--parchment-img, none);
+  background-size: cover;
+  border: 4px solid var(--gold-deep);
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  box-shadow: 0 16px 60px rgba(0, 0, 0, 0.75);
+  padding: 20px 28px;
+  border-radius: 4px;
+}
+.ledger-head {
+  text-align: center;
+  font-size: 36px;
+  letter-spacing: 0.1em;
+  color: var(--gold-deep);
+  margin-bottom: 6px;
+}
+.ledger-banner {
+  text-align: center;
+  font-size: 21px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  padding: 9px 8px;
+  border-top: 2px solid var(--gold-deep);
+  border-bottom: 2px solid var(--gold-deep);
+  margin: 4px 0 12px;
+  line-height: 1.42;
+}
+.ledger-banner b { color: #7a4a12; }
+.ledger-cols { display: flex; gap: 22px; }
+.ledger-col { flex: 1 1 0; min-width: 0; }
+.ledger-col:first-child { flex: 1.32 1 0; }
+.recipe-line.plan-note {
+  white-space: normal;
+  line-height: 1.42;
+  margin-bottom: 4px;
+}
+.ledger-col h3 {
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--gold-deep);
+  margin: 0 0 6px;
+  border-bottom: 1px solid rgba(138, 90, 30, 0.5);
+  padding-bottom: 4px;
+}
+.ledger-col h3 + .recipe-line + .gold-rule { margin: 7px 0; }
+.ledger-col .gold-rule + h3 { margin-top: 9px; }
+.recipe-line {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ink);
+  white-space: normal;
+  overflow-wrap: break-word;
+  margin: 2px 0;
+}
+.recipe-line b { color: #7a4a12; }
+.ledger-foot {
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  text-align: center;
+  border-top: 1px solid rgba(138, 90, 30, 0.5);
+  padding-top: 8px;
+}
+
+/* --- title card (shot 4) --- */
+.titlecard {
+  position: absolute;
+  left: 50%;
+  top: 38px;
+  transform: translateX(-50%);
+  width: 620px;
+  text-align: center;
+  color: #f6ead0;
+  text-shadow: 0 2px 6px #000, 0 0 22px rgba(255, 140, 66, 0.35);
+  pointer-events: none;
+}
+.titlecard .title {
+  font-size: 34px;
+  letter-spacing: 0.1em;
+  color: var(--gold-pale);
+  line-height: 1.3;
+}
+.titlecard .tally {
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  margin-top: 6px;
+}

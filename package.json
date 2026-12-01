@@ -1,0 +1,24 @@
+{
+  "name": "bellkeeper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BELLKEEPER - a 3D survival game in three.js. Ash keeps the bell tower; light holds the wolves, sound reveals the wisps, and one oil pool pays for both.",
+  "scripts": {
+    "build": "node tools/build-game.mjs",
+    "typecheck": "tsc --noEmit",
+    "capture": "node capture.ts",
+    "main": "node main.ts",
+    "all": "node main.ts"
+  },
+  "keywords": ["three.js", "game", "make.fun", "survival"],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "0.187.0",
+    "esbuild": "^0.25.0",
+    "puppeteer-core": "^24.0.0",
+    "three": "0.187.0",
+    "typescript": "^5.7.0"
+  }
+}
